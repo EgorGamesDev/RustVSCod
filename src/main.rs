@@ -1095,7 +1095,7 @@ impl RustCodeApp {
                     }
 
                     let mut layouter = |ui: &egui::Ui, text: &str, wrap_width: f32| {
-                        let mut job = syntax::highlight_to_layout_job(text.as_str(), lang, &p, font_size);
+                        let mut job = syntax::highlight_to_layout_job(text, lang, &p, font_size);
                         job.wrap.max_width = if word_wrap { wrap_width } else { f32::INFINITY };
                         ui.fonts(|f| f.layout_job(job))
                     };
@@ -1155,7 +1155,7 @@ impl RustCodeApp {
                         TerminalStream::Stderr => p.error,
                         TerminalStream::System => p.secondary,
                     };
-                    let job = terminal::ansi_to_layout_job(&line.text, default_c, p, 12.5);
+                    let job = terminal::ansi_to_layout_job(&line.text, default_c, &p, 12.5);
                     ui.label(job);
                 }
             });
